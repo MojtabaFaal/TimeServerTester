@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "description": "Editable bilingual error-message catalog for Time Server Tester.",
+  "errors": {
+    "file_read_failed": {
+      "fa": "خواندن فایل ناموفق بود: {detail}",
+      "en": "Could not read the file: {detail}"
+    },
+    "file_empty": {
+      "fa": "هیچ آدرس سروری در فایل پیدا نشد.",
+      "en": "No server addresses were found in the file."
+    },
+    "file_import_needed": {
+      "fa": "ابتدا یک فایل TXT حاوی سرورها را بارگذاری کنید.",
+      "en": "Import a TXT file containing server addresses first."
+    },
+    "dns_error": {
+      "fa": "نام میزبان یا پاسخ DNS معتبر نیست: {detail}",
+      "en": "Invalid host name or DNS lookup failed: {detail}"
+    },
+    "network_timeout": {
+      "fa": "در مهلت مقرر پاسخی از سرور دریافت نشد (Timeout).",
+      "en": "No response was received from the server before the timeout."
+    },
+    "network_error": {
+      "fa": "خطای شبکه یا ارتباط UDP روی پورت 123: {detail}",
+      "en": "Network or UDP port 123 error: {detail}"
+    },
+    "short_ntp_response": {
+      "fa": "پاسخ NTP ناقص است.",
+      "en": "The NTP response is incomplete."
+    },
+    "invalid_ntp_response": {
+      "fa": "پاسخ معتبر NTP دریافت نشد.",
+      "en": "The server returned an invalid NTP response."
+    },
+    "unsynchronized": {
+      "fa": "سرور در وضعیت همگام‌نشده (Unsynchronized) است.",
+      "en": "The server is in an unsynchronized state."
+    },
+    "kiss_death": {
+      "fa": "سرور درخواست را رد کرد (Kiss-o'-Death: {detail}).",
+      "en": "The server rejected the request (Kiss-o'-Death: {detail})."
+    },
+    "invalid_stratum": {
+      "fa": "مقدار Stratum نامعتبر است: {detail}",
+      "en": "Invalid Stratum value: {detail}"
+    },
+    "unknown_test_error": {
+      "fa": "خطای پیش‌بینی‌نشده هنگام تست سرور: {detail}",
+      "en": "Unexpected error while testing the server: {detail}"
+    },
+    "sync_windows_only": {
+      "fa": "همگام‌سازی ساعت فقط در ویندوز پشتیبانی می‌شود.",
+      "en": "Time synchronization is supported on Windows only."
+    },
+    "admin_required": {
+      "fa": "دسترسی Administrator لازم است. برنامه را با Run as administrator اجرا کنید.",
+      "en": "Administrator privileges are required. Run the application as Administrator."
+    },
+    "command_timeout": {
+      "fa": "فرمان ویندوز پس از پایان مهلت متوقف شد.",
+      "en": "The Windows command timed out and was stopped."
+    },
+    "sync_cancelled": {
+      "fa": "عملیات همگام‌سازی توسط کاربر لغو شد.",
+      "en": "Synchronization was cancelled by the user."
+    },
+    "w32tm_config_failed": {
+      "fa": "تنظیم سرور در Windows Time ناموفق بود: {detail}",
+      "en": "Could not configure the Windows Time server: {detail}"
+    },
+    "service_config_failed": {
+      "fa": "تنظیم سرویس Windows Time ناموفق بود: {detail}",
+      "en": "Could not configure the Windows Time service: {detail}"
+    },
+    "service_query_failed": {
+      "fa": "بررسی وضعیت سرویس Windows Time ناموفق بود: {detail}",
+      "en": "Could not query the Windows Time service: {detail}"
+    },
+    "service_start_failed": {
+      "fa": "شروع سرویس Windows Time ناموفق بود: {detail}",
+      "en": "Could not start the Windows Time service: {detail}"
+    },
+    "service_start_timeout": {
+      "fa": "سرویس Windows Time در مهلت مقرر اجرا نشد.",
+      "en": "The Windows Time service did not start before the deadline."
+    },
+    "resync_failed": {
+      "fa": "Windows Time همگام‌سازی را نپذیرفت: {detail}",
+      "en": "Windows Time rejected the synchronization request: {detail}"
+    },
+    "control_panel_failed": {
+      "fa": "همگام‌سازی انجام شد، اما فیلد Server در Control Panel به‌روزرسانی نشد: {detail}",
+      "en": "Synchronization completed, but the Control Panel Server field was not updated: {detail}"
+    },
+    "settings_read_failed": {
+      "fa": "خواندن تنظیمات ناموفق بود؛ تنظیمات پیش‌فرض استفاده می‌شود: {detail}",
+      "en": "Could not read settings; defaults will be used: {detail}"
+    },
+    "settings_write_failed": {
+      "fa": "ذخیره تنظیمات ناموفق بود: {detail}",
+      "en": "Could not save settings: {detail}"
+    },
+    "error_catalog_failed": {
+      "fa": "خواندن فایل پیام‌های خطا ناموفق بود؛ پیام‌های پیش‌فرض استفاده می‌شوند: {detail}",
+      "en": "Could not read the error catalog; built-in messages will be used: {detail}"
+    },
+    "worker_failed": {
+      "fa": "خطای داخلی در Thread پردازش: {detail}",
+      "en": "Internal worker-thread error: {detail}"
+    },
+    "ui_event_failed": {
+      "fa": "خطا هنگام به‌روزرسانی رابط برنامه: {detail}",
+      "en": "An error occurred while updating the user interface: {detail}"
+    },
+    "sync_worker_failed": {
+      "fa": "خطای اجرای Thread همگام‌سازی: {detail}",
+      "en": "Synchronization worker-thread error: {detail}"
+    },
+    "country_lookup_failed": {
+      "fa": "تشخیص کشور سرور انجام نشد؛ مقدار نامشخص نمایش داده می‌شود.",
+      "en": "Country lookup failed; the country will be shown as Unknown."
+    },
+    "clipboard_failed": {
+      "fa": "کپی اطلاعات در حافظه موقت ویندوز ناموفق بود: {detail}",
+      "en": "Could not copy the data to the clipboard: {detail}"
+    },
+    "app_unexpected": {
+      "fa": "خطای پیش‌بینی‌نشده برنامه: {detail}",
+      "en": "Unexpected application error: {detail}"
+    },
+    "remote_not_text": {
+      "fa": "این نشانی نسخه متنی خام نیست یا پاسخ HTML/فایل غیرمتنی دریافت شد. لینک مستقیم Raw یا فایل TXT/MD را وارد کنید.",
+      "en": "This URL did not return raw text. HTML pages and non-text files are rejected. Use a direct Raw, TXT, or MD URL."
+    },
+    "remote_text_decode_failed": {
+      "fa": "محتوای دریافتی متن قابل‌خواندن نیست یا رمزگذاری آن پشتیبانی نمی‌شود.",
+      "en": "The downloaded content is not readable text or uses an unsupported encoding."
+    },
+    "network_primary_source_failed": {
+      "fa": "دریافت فایل اصلی فهرست سرورها برای تأیید اینترنت ناموفق بود: {detail}",
+      "en": "Could not download the primary server-list file to verify Internet access: {detail}"
+    },
+    "network_probe_failed": {
+      "fa": "بررسی اتصال مقصد ناموفق بود: {detail}",
+      "en": "The destination connectivity check failed: {detail}"
+    },
+    "remote_no_servers": {
+      "fa": "در فایل متنی دریافت‌شده هیچ آدرس سرور زمان معتبری پیدا نشد.",
+      "en": "No valid time-server addresses were found in the downloaded text file."
+    },
+    "sync_verify_failed": {
+      "fa": "فرمان همگام‌سازی اجرا شد، اما منبع فعال Windows Time با سرور انتخاب‌شده تأیید نشد: {detail}",
+      "en": "The resync command ran, but the active Windows Time source could not be verified against the selected server: {detail}"
+    }
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "app": "TimeServerTester",
+  "description": "Internet connectivity and infrastructure check endpoints. This file contains the requested entries 1-31 and 41-45.",
+  "defaults": {
+    "timeout_seconds": 5,
+    "max_workers": 20,
+    "max_response_bytes": 65536,
+    "user_agent": "TimeServerTester/1.0 (Internet connectivity check)",
+    "method": "GET"
+  },
+  "notes": [
+    "A valid HTTP response (including 403, 404, or 429) proves that an HTTP server responded, but it does not necessarily mean the endpoint's expected content was received.",
+    "Use check_passed for endpoint-specific validation and http_reached for basic HTTP reachability.",
+    "IPv6-only endpoints should not be counted as failures when the local network does not provide IPv6.",
+    "Some endpoints intentionally use plain HTTP for captive-portal detection. Do not automatically rewrite those URLs to HTTPS."
+  ],
+  "endpoints": [
+    {
+      "id": 1,
+      "provider": "Google",
+      "name_en": "Google Generate 204",
+      "name_fa": "گوگل – تست ۲۰۴",
+      "url": "https://www.google.com/generate_204",
+      "category": "connectivity_check",
+      "check_type": "empty_body",
+      "expected_status": [
+        204
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "google"
+    },
+    {
+      "id": 2,
+      "provider": "Google",
+      "name_en": "Google Gstatic Generate 204",
+      "name_fa": "گوگل Gstatic – تست ۲۰۴",
+      "url": "https://connectivitycheck.gstatic.com/generate_204",
+      "category": "connectivity_check",
+      "check_type": "empty_body",
+      "expected_status": [
+        204
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "google"
+    },
+    {
+      "id": 3,
+      "provider": "Google",
+      "name_en": "Google IPv6 Generate 204",
+      "name_fa": "گوگل – تست اختصاصی IPv6",
+      "url": "https://ipv6.google.com/generate_204",
+      "category": "connectivity_check",
+      "check_type": "empty_body",
+      "expected_status": [
+        204
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": true,
+      "independence_group": "google"
+    },
+    {
+      "id": 4,
+      "provider": "Google",
+      "name_en": "Google Public DNS JSON API",
+      "name_fa": "گوگل DNS – پاسخ JSON",
+      "url": "https://dns.google/resolve?name=example.com&type=A",
+      "category": "dns_api",
+      "check_type": "json_field",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": "Status",
+      "expected_json_value": 0,
+      "headers": {
+        "Accept": "application/dns-json"
+      },
+      "ipv6_only": false,
+      "independence_group": "google"
+    },
+    {
+      "id": 5,
+      "provider": "Microsoft",
+      "name_en": "Microsoft Connect Test",
+      "name_fa": "مایکروسافت – تست اتصال ویندوز",
+      "url": "http://www.msftconnecttest.com/connecttest.txt",
+      "category": "connectivity_check",
+      "check_type": "text_contains",
+      "expected_status": [
+        200
+      ],
+      "expected_text": "Microsoft Connect Test",
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "microsoft"
+    },
+    {
+      "id": 6,
+      "provider": "Microsoft",
+      "name_en": "Microsoft NCSI Legacy Test",
+      "name_fa": "مایکروسافت – تست قدیمی NCSI",
+      "url": "http://www.msftncsi.com/ncsi.txt",
+      "category": "connectivity_check_legacy",
+      "check_type": "text_contains",
+      "expected_status": [
+        200
+      ],
+      "expected_text": "Microsoft NCSI",
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "microsoft"
+    },
+    {
+      "id": 7,
+      "provider": "Apple",
+      "name_en": "Apple Captive Portal Test",
+      "name_fa": "اپل – تست Captive Portal",
+      "url": "http://captive.apple.com/hotspot-detect.html",
+      "category": "connectivity_check",
+      "check_type": "text_contains",
+      "expected_status": [
+        200
+      ],
+      "expected_text": "Success",
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "apple"
+    },
+    {
+      "id": 8,
+      "provider": "Mozilla",
+      "name_en": "Firefox Success Test",
+      "name_fa": "فایرفاکس – تست موفقیت اتصال",
+      "url": "https://detectportal.firefox.com/success.txt",
+      "category": "connectivity_check",
+      "check_type": "text_contains",
+      "expected_status": [
+        200
+      ],
+      "expected_text": "success",
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "mozilla"
+    },
+    {
+      "id": 9,
+      "provider": "Mozilla",
+      "name_en": "Firefox IPv4 Portal Detection",
+      "name_fa": "فایرفاکس – تشخیص پورتال IPv4",
+      "url": "http://firefox-portal-detection.com/success.txt?ipv4",
+      "category": "connectivity_check",
+      "check_type": "text_contains",
+      "expected_status": [
+        200
+      ],
+      "expected_text": "success",
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "mozilla"
+    },
+    {
+      "id": 10,
+      "provider": "Ubuntu",
+      "name_en": "Ubuntu Connectivity Check",
+      "name_fa": "اوبونتو – تست اتصال",
+      "url": "http://connectivity-check.ubuntu.com/",
+      "category": "connectivity_check",
+      "check_type": "empty_body",
+      "expected_status": [
+        204
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "canonical_ubuntu"
+    },
+    {
+      "id": 11,
+      "provider": "GNOME",
+      "name_en": "GNOME NetworkManager Check",
+      "name_fa": "گنوم – تست NetworkManager",
+      "url": "http://nmcheck.gnome.org/check_network_status.txt",
+      "category": "connectivity_check",
+      "check_type": "text_contains",
+      "expected_status": [
+        200
+      ],
+      "expected_text": "NetworkManager is online",
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "gnome"
+    },
+    {
+      "id": 12,
+      "provider": "KDE",
+      "name_en": "KDE Network Check",
+      "name_fa": "کی‌دی‌ای – تست شبکه",
+      "url": "http://networkcheck.kde.org/",
+      "category": "connectivity_check",
+      "check_type": "text_contains",
+      "expected_status": [
+        200
+      ],
+      "expected_text": "OK",
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "kde"
+    },
+    {
+      "id": 13,
+      "provider": "Cloudflare",
+      "name_en": "Cloudflare Status Page",
+      "name_fa": "کلادفلر – صفحه وضعیت",
+      "url": "https://www.cloudflarestatus.com/",
+      "category": "status_page",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "cloudflare"
+    },
+    {
+      "id": 14,
+      "provider": "Cloudflare",
+      "name_en": "Cloudflare Trace",
+      "name_fa": "کلادفلر – اطلاعات Trace",
+      "url": "https://www.cloudflare.com/cdn-cgi/trace",
+      "category": "diagnostic_endpoint",
+      "check_type": "text_contains",
+      "expected_status": [
+        200
+      ],
+      "expected_text": "fl=",
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "cloudflare"
+    },
+    {
+      "id": 15,
+      "provider": "Cloudflare",
+      "name_en": "Cloudflare DNS over HTTPS JSON",
+      "name_fa": "کلادفلر DNS – پاسخ JSON",
+      "url": "https://cloudflare-dns.com/dns-query?name=example.com&type=A",
+      "category": "dns_api",
+      "check_type": "json_field",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": "Status",
+      "expected_json_value": 0,
+      "headers": {
+        "Accept": "application/dns-json"
+      },
+      "ipv6_only": false,
+      "independence_group": "cloudflare"
+    },
+    {
+      "id": 16,
+      "provider": "Amazon AWS",
+      "name_en": "Amazon Check IP",
+      "name_fa": "آمازون AWS – دریافت IP عمومی",
+      "url": "https://checkip.amazonaws.com/",
+      "category": "diagnostic_endpoint",
+      "check_type": "ip_address",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "amazon"
+    },
+    {
+      "id": 17,
+      "provider": "Amazon",
+      "name_en": "Amazon AWS Website",
+      "name_fa": "آمازون – وب‌سایت AWS",
+      "url": "https://aws.amazon.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "amazon"
+    },
+    {
+      "id": 18,
+      "provider": "Amazon AWS",
+      "name_en": "AWS Health Dashboard",
+      "name_fa": "آمازون AWS – داشبورد سلامت",
+      "url": "https://health.aws.amazon.com/health/status",
+      "category": "status_page",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "amazon"
+    },
+    {
+      "id": 19,
+      "provider": "Google Cloud",
+      "name_en": "Google Cloud Website",
+      "name_fa": "گوگل کلاد – وب‌سایت",
+      "url": "https://cloud.google.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "google"
+    },
+    {
+      "id": 20,
+      "provider": "Google Cloud",
+      "name_en": "Google Cloud Status",
+      "name_fa": "گوگل کلاد – وضعیت سرویس‌ها",
+      "url": "https://status.cloud.google.com/",
+      "category": "status_page",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "google"
+    },
+    {
+      "id": 21,
+      "provider": "Microsoft",
+      "name_en": "Microsoft Website",
+      "name_fa": "مایکروسافت – وب‌سایت",
+      "url": "https://www.microsoft.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "microsoft"
+    },
+    {
+      "id": 22,
+      "provider": "Microsoft Azure",
+      "name_en": "Microsoft Azure Website",
+      "name_fa": "مایکروسافت Azure – وب‌سایت",
+      "url": "https://azure.microsoft.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "microsoft"
+    },
+    {
+      "id": 23,
+      "provider": "Apple",
+      "name_en": "Apple Website",
+      "name_fa": "اپل – وب‌سایت",
+      "url": "https://www.apple.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "apple"
+    },
+    {
+      "id": 24,
+      "provider": "Meta",
+      "name_en": "Meta Website",
+      "name_fa": "متا – وب‌سایت",
+      "url": "https://about.meta.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "meta"
+    },
+    {
+      "id": 25,
+      "provider": "Meta / Facebook",
+      "name_en": "Facebook robots.txt",
+      "name_fa": "فیسبوک – فایل robots.txt",
+      "url": "https://www.facebook.com/robots.txt",
+      "category": "website_resource",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "meta"
+    },
+    {
+      "id": 26,
+      "provider": "Meta / Instagram",
+      "name_en": "Instagram robots.txt",
+      "name_fa": "اینستاگرام – فایل robots.txt",
+      "url": "https://www.instagram.com/robots.txt",
+      "category": "website_resource",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "meta"
+    },
+    {
+      "id": 27,
+      "provider": "Akamai",
+      "name_en": "Akamai Website",
+      "name_fa": "آکامای – وب‌سایت",
+      "url": "https://www.akamai.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "akamai"
+    },
+    {
+      "id": 28,
+      "provider": "Akamai / Linode",
+      "name_en": "Linode Website",
+      "name_fa": "لینود – وب‌سایت",
+      "url": "https://www.linode.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "akamai"
+    },
+    {
+      "id": 29,
+      "provider": "Fastly",
+      "name_en": "Fastly Website",
+      "name_fa": "فستلی – وب‌سایت",
+      "url": "https://www.fastly.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "fastly"
+    },
+    {
+      "id": 30,
+      "provider": "Fastly",
+      "name_en": "Fastly Status Page",
+      "name_fa": "فستلی – صفحه وضعیت",
+      "url": "https://www.fastlystatus.com/",
+      "category": "status_page",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "fastly"
+    },
+    {
+      "id": 31,
+      "provider": "Cloudflare",
+      "name_en": "Cloudflare Website",
+      "name_fa": "کلادفلر – وب‌سایت",
+      "url": "https://www.cloudflare.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "cloudflare"
+    },
+    {
+      "id": 41,
+      "provider": "GitHub",
+      "name_en": "GitHub Favicon",
+      "name_fa": "گیت‌هاب – فایل آیکون",
+      "url": "https://github.com/favicon.ico",
+      "category": "website_resource",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "github"
+    },
+    {
+      "id": 42,
+      "provider": "GitHub",
+      "name_en": "GitHub Zen API",
+      "name_fa": "گیت‌هاب API – پاسخ Zen",
+      "url": "https://api.github.com/zen",
+      "category": "api",
+      "check_type": "non_empty",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {
+        "Accept": "text/plain",
+        "X-GitHub-Api-Version": "2026-03-10"
+      },
+      "ipv6_only": false,
+      "independence_group": "github"
+    },
+    {
+      "id": 43,
+      "provider": "GitLab",
+      "name_en": "GitLab Website",
+      "name_fa": "گیت‌لب – وب‌سایت",
+      "url": "https://gitlab.com/",
+      "category": "website",
+      "check_type": "status",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": null,
+      "expected_json_value": null,
+      "headers": {},
+      "ipv6_only": false,
+      "independence_group": "gitlab"
+    },
+    {
+      "id": 44,
+      "provider": "npm",
+      "name_en": "npm Registry Preact Metadata",
+      "name_fa": "npm Registry – اطلاعات بسته Preact",
+      "url": "https://registry.npmjs.org/preact/latest",
+      "category": "package_registry_api",
+      "check_type": "json_field",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": "name",
+      "expected_json_value": "preact",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "ipv6_only": false,
+      "independence_group": "npm"
+    },
+    {
+      "id": 45,
+      "provider": "Python PyPI",
+      "name_en": "PyPI pip Package JSON",
+      "name_fa": "پای‌پای – اطلاعات بسته pip",
+      "url": "https://pypi.org/pypi/pip/json",
+      "category": "package_registry_api",
+      "check_type": "json_field",
+      "expected_status": [
+        200
+      ],
+      "expected_text": null,
+      "expected_json_field": "info.name",
+      "expected_json_value": "pip",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "ipv6_only": false,
+      "independence_group": "pypi"
+    }
+  ]
+}

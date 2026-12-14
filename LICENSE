@@ -1,0 +1,115 @@
+TIMESERVERTESTER NON-COMMERCIAL AND NO-REDISTRIBUTION-OF-MODIFIED-VERSIONS LICENSE
+
+Copyright (c) 2026 Mojtaba Faal. All rights reserved.
+
+IMPORTANT: This is a custom, restrictive license. It is not an OSI-approved
+Open Source License. It applies only to the original TimeServerTester work
+owned by Mojtaba Faal, and does not replace or change the separate licenses
+of third-party components identified in THIRD_PARTY_NOTICES.txt or elsewhere.
+
+1. Definitions
+"Software" means the original TimeServerTester source code, application,
+associated documentation, and project materials to the extent owned by the
+Licensor, Mojtaba Faal.
+"Unmodified Original Version" means a copy of the Software in which no source
+code, executable code, resources, or bundled project files have been altered,
+added, removed, or substituted, except for changes strictly necessary to
+reproduce an identical copy or to rename the downloaded archive.
+"Modified Version" means any version of the Software that has been changed,
+translated, adapted, patched, compiled from altered source, or combined with
+changes in a way that changes the Software's functionality or contents.
+"Commercial Use" means use, distribution, or provision of the Software for
+commercial advantage or monetary compensation, including sale, paid access,
+subscription, rental, licensing for a fee, paid hosting, bundling in a paid
+product or service, or use as part of a business activity intended to generate
+revenue. A separate written permission from the Licensor may authorize a
+specific commercial use.
+
+2. Limited permission for personal, non-commercial use
+The Licensor grants each recipient a worldwide, non-exclusive, non-transferable,
+revocable permission to download, run, and use the Software free of charge for
+personal, non-commercial purposes, subject to this License.
+
+3. Private modifications
+You may modify the Software for your own private, non-commercial use. This
+permission does not grant any right to publish, share, distribute, sublicense,
+sell, or otherwise make a Modified Version available to another person or
+the public.
+
+4. Redistribution of the Unmodified Original Version
+You may redistribute the Unmodified Original Version only if all of the
+following conditions are met:
+(a) the redistribution is free of charge and is not Commercial Use;
+(b) this License and all existing copyright and attribution notices accompany
+    the copy;
+(c) you do not remove, obscure, or misrepresent the author's name, the
+    Software's identity, or its source;
+(d) you do not imply that you are the author, publisher, or official distributor
+    of the Software; and
+(e) you do not bundle the Software with a paid product or service or use the
+    redistribution to generate revenue.
+
+5. No distribution of Modified Versions without written permission
+You may not publish, distribute, transmit, sublicense, sell, provide downloads
+of, or otherwise make any Modified Version available to any other person,
+including free of charge, unless you first obtain the Licensor's explicit
+written permission. This restriction applies to source code and executable
+binaries, including forks and repackaged builds. Publicly accessible source
+code does not grant permission to distribute modified copies.
+
+6. Prohibited Commercial Use
+Commercial Use of the Software, whether in its original or modified form, is
+prohibited unless expressly authorized in a separate written agreement signed
+by the Licensor. No fee may be charged for the Software itself or for access
+to it under the permissions granted by this License.
+
+7. No other rights; reservation of rights
+Except for the limited permissions expressly stated above, no rights or
+licenses are granted, whether by implication, estoppel, or otherwise. All
+rights are reserved by the Licensor. This License does not grant permission
+to use the Licensor's name, trademarks, or branding to endorse or promote
+another product or modified build.
+
+8. Third-party components
+Third-party libraries, assets, fonts, and other materials may be subject to
+their own licenses and notices. Those separate terms remain in force and are
+not replaced by this License. See THIRD_PARTY_NOTICES.txt and the relevant
+upstream license files. If a third-party license grants rights that cannot
+lawfully be restricted by this License, that third-party license controls for
+that third-party component only. This License covers only rights the Licensor
+is entitled to license.
+
+9. Disclaimer of warranty
+To the maximum extent permitted by applicable law, the Software is provided
+"AS IS" and "AS AVAILABLE", without warranties or conditions of any kind,
+express or implied, including merchantability, fitness for a particular
+purpose, title, and non-infringement. You are responsible for evaluating the
+Software and its suitability for your use.
+
+10. Limitation of liability
+To the maximum extent permitted by applicable law, the Licensor shall not be
+liable for any indirect, incidental, special, consequential, exemplary, or
+punitive damages, or for loss of data, profits, revenue, business, or goodwill,
+arising out of or related to the Software or this License. Nothing in this
+License excludes liability that cannot legally be excluded or limited.
+
+11. Termination
+The permissions in this License terminate automatically if you materially
+breach its terms. Upon termination, you must stop using and delete copies of
+the Software in your possession, except to the extent retention is required
+by applicable law. Provisions that by their nature should survive termination
+will survive.
+
+12. Governing law and severability
+Any governing law, venue, or dispute-resolution provision must be determined
+in a separate written agreement or under applicable law. If any provision of
+this License is held unenforceable, it shall be limited to the minimum extent
+necessary, and the remaining provisions shall remain in effect.
+
+13. Requests for permission
+To request written permission for a specific use or distribution of a Modified
+Version, contact the Licensor through the official project repository:
+https://github.com/MojtabaFaal/TimeServerTester
+
+By downloading, using, or redistributing the Software, you acknowledge that
+you have read and agree to the terms of this License.

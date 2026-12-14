@@ -1,0 +1,32 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+.python-version
+
+# PyInstaller build output
+build/
+dist/
+*.spec.bak
+version_info.txt
+
+# Per-user runtime data
+settings.json
+settings.json.tmp
+error_log.txt
+error_log.txt.1
+crash_traceback.txt
+auto_sync_result.json
+auto_sync_result.json.tmp
+
+# Files not intended for public repository
+SECURITY_NOTES_FA.txt
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
